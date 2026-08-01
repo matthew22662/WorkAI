@@ -1,0 +1,3 @@
+CLASS7-AI-RENDER-CLEAN-2026-08-01-V4
+
+Этот архив НЕ содержит папку public и НЕ содержит RUN test/node --check в Dockerfile.

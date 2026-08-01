@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Интерактивный учебник и ИИ-помощник по всем предметам 7 класса">
+  <title>Класс 7 AI — все предметы и ИИ-помощник</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <button class="brand" data-view-target="home" aria-label="На главную">
+      <span class="brand-mark">7</span>
+      <span><b>Класс 7</b><small>AI-учебник</small></span>
+    </button>
+    <nav class="desktop-nav" aria-label="Главное меню">
+      <button class="nav-link active" data-view-target="home">Главная</button>
+      <button class="nav-link" data-view-target="subjects">Предметы</button>
+      <button class="nav-link" data-view-target="ai">ИИ-помощник</button>
+      <button class="nav-link" data-view-target="planner">Мой план</button>
+    </nav>
+    <div class="top-actions">
+      <div class="ai-pill" id="aiStatusPill"><span></span><b>Проверяем ИИ</b></div>
+      <button class="icon-button" id="themeToggle" aria-label="Сменить тему">☾</button>
+      <button class="avatar-button" data-view-target="planner" aria-label="Личный кабинет">С</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="view active" id="homeView">
+      <div class="hero wrap">
+        <div class="hero-copy">
+          <div class="eyebrow"><span>●</span> Учёба без хаоса</div>
+          <h1>Все предметы<br><em>7 класса</em> в одном месте</h1>
+          <p>Понятные правила, формулы с объяснениями, конспекты из диктофона и ИИ-разбор домашнего задания.</p>
+          <div class="hero-buttons">
+            <button class="primary-button" data-view-target="subjects">Открыть предметы <span>→</span></button>
+            <button class="secondary-button" data-view-target="ai"><span class="spark">✦</span> Попробовать ИИ</button>
+          </div>
+          <div class="trust-row">
+            <span>✓ 18 предметов</span><span>✓ 191 тема</span><span>✓ Сохраняет прогресс</span>
+          </div>
+        </div>
+        <div class="hero-panel glass">
+          <div class="panel-head">
+            <span>Сегодня в фокусе</span>
+            <span class="date-badge" id="currentDate"></span>
+          </div>
+          <div class="focus-card formula-preview" data-subject="physics" data-topic="0">
+            <div class="focus-icon">⚛️</div>
+            <div><small>Физика · движение</small><h3>Скорость</h3><div class="big-formula">v = s / t</div></div>
+            <span class="arrow-circle">↗</span>
+          </div>
+          <div class="mini-grid">
+            <button class="mini-focus" data-subject="russian"><span>✍️</span><b>Русский</b><small>Причастия</small></button>
+            <button class="mini-focus" data-subject="algebra"><span>➗</span><b>Алгебра</b><small>Уравнения</small></button>
+          </div>
+          <div class="progress-box">
+            <div><span>Твой прогресс</span><b id="homeProgressText">0 тем</b></div>
+            <div class="progress-track"><i id="homeProgressBar"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap search-section">
+        <div class="global-search glass">
+          <span>⌕</span>
+          <input id="globalSearch" type="search" placeholder="Найти формулу, правило, автора или тему…" autocomplete="off">
+          <kbd>Ctrl K</kbd>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+      </div>
+
+      <section class="wrap section-block">
+        <div class="section-title-row">
+          <div><span class="section-kicker">Быстрый старт</span><h2>Популярные предметы</h2></div>
+          <button class="text-button" data-view-target="subjects">Все 18 предметов →</button>
+        </div>
+        <div class="featured-grid" id="featuredGrid"></div>
+      </section>
+
+      <section class="wrap ai-showcase glass">
+        <div class="ai-showcase-copy">
+          <div class="ai-orb">✦</div>
+          <span class="section-kicker">Встроенный помощник</span>
+          <h2>Запиши урок — получи готовый конспект</h2>
+          <p>Диктофон распознаёт речь, убирает повторы, выделяет определения, формулы и вопросы для самопроверки.</p>
+          <button class="primary-button" data-view-target="ai">Открыть ИИ-студию <span>→</span></button>
+        </div>
+        <div class="audio-demo">
+          <div class="audio-top"><span class="record-dot"></span><b>Запись урока</b><small>02:14</small></div>
+          <div class="waveform" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="note-preview"><b>Тема: Давление</b><p>Давление — физическая величина, равная отношению силы к площади поверхности…</p><span>Формула: p = F / S</span></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="subjectsView">
+      <div class="page-head wrap">
+        <div><span class="section-kicker">Полная программа</span><h1>Предметы 7 класса</h1><p>Содержание соответствует типовым школьным программам; порядок тем может отличаться в вашей школе.</p></div>
+        <div class="stat-stack"><b>191</b><span>тем и правил</span></div>
+      </div>
+      <div class="wrap controls-row">
+        <div class="search-inline"><span>⌕</span><input id="subjectSearch" type="search" placeholder="Поиск по предметам и темам"></div>
+        <div class="category-chips" id="categoryChips"></div>
+      </div>
+      <div class="wrap subjects-grid" id="subjectsGrid"></div>
+    </section>
+
+    <section class="view" id="subjectView">
+      <div class="subject-hero" id="subjectHero">
+        <div class="wrap">
+          <button class="back-button" id="backToSubjects">← Все предметы</button>
+          <div class="subject-heading">
+            <div class="subject-hero-icon" id="subjectHeroIcon">⚛️</div>
+            <div><span id="subjectCategory">Точные науки</span><h1 id="subjectTitle">Физика</h1><p id="subjectDescription"></p></div>
+            <div class="subject-stats"><b id="subjectTopicCount">0</b><span>тем</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap subject-toolbar">
+        <div class="search-inline grow"><span>⌕</span><input id="topicSearch" type="search" placeholder="Поиск внутри предмета"></div>
+        <button class="secondary-button compact" id="showFavorites">☆ Избранное</button>
+      </div>
+      <div class="wrap topic-layout">
+        <aside class="topic-aside glass">
+          <b>Как заниматься</b>
+          <ol><li>Открой тему</li><li>Прочитай объяснение</li><li>Разбери пример</li><li>Отметь как изученную</li></ol>
+          <button class="primary-button small" data-view-target="ai">Спросить ИИ</button>
+        </aside>
+        <div class="topics-grid" id="topicsGrid"></div>
+      </div>
+    </section>
+
+    <section class="view" id="aiView">
+      <div class="page-head wrap ai-page-head">
+        <div><span class="section-kicker">Класс 7 AI</span><h1>ИИ-студия ученика</h1><p>Записывай уроки, превращай их в конспекты, загружай задания и разбирай сложные темы.</p></div>
+        <div class="ai-status-card" id="aiStatusCard"><span class="status-light"></span><div><b>Проверяем подключение</b><small>Сервер связывается с ИИ</small></div></div>
+      </div>
+
+      <div class="wrap ai-tabs" role="tablist">
+        <button class="ai-tab active" data-ai-tab="notes"><span>🎙️</span><b>Конспект из записи</b><small>Диктофон или текст</small></button>
+        <button class="ai-tab" data-ai-tab="homework"><span>📸</span><b>Домашнее задание</b><small>Фото, PDF или текст</small></button>
+        <button class="ai-tab" data-ai-tab="tutor"><span>✦</span><b>Репетитор</b><small>Спроси по любой теме</small></button>
+      </div>
+
+      <div class="wrap ai-workspace">
+        <div class="ai-panel active" id="notesPanel">
+          <div class="workspace-card glass">
+            <div class="workspace-head"><div><span>01</span><h2>Запиши урок</h2></div><select id="notesSubject"></select></div>
+            <div class="recorder-box" id="recorderBox">
+              <button class="record-button" id="recordButton"><span>●</span></button>
+              <h3 id="recordTitle">Нажми, чтобы начать запись</h3>
+              <p id="recordHint">Разреши браузеру доступ к микрофону</p>
+              <div class="record-time" id="recordTime">00:00</div>
+              <div class="live-wave" id="liveWave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="divider"><span>или вставь расшифровку</span></div>
+            <textarea id="transcriptInput" rows="7" placeholder="Вставь текст урока, лекции или свои заметки…"></textarea>
+            <button class="primary-button full" id="makeNotesButton">✦ Создать умный конспект</button>
+          </div>
+          <div class="result-card glass" id="notesResult"><div class="empty-state"><span>📝</span><h3>Здесь появится конспект</h3><p>Определения, правила, формулы и вопросы для повторения.</p></div></div>
+        </div>
+
+        <div class="ai-panel" id="homeworkPanel">
+          <div class="workspace-card glass">
+            <div class="workspace-head"><div><span>02</span><h2>Отправь задание</h2></div><select id="homeworkSubject"></select></div>
+            <label class="drop-zone" id="dropZone">
+              <input id="homeworkFile" type="file" accept="image/*,.pdf,.txt,.docx" hidden>
+              <span class="upload-icon">＋</span><h3>Фото, скриншот или PDF</h3><p>Перетащи файл сюда или нажми для выбора</p><small id="fileName">До 25 МБ</small>
+            </label>
+            <textarea id="homeworkText" rows="6" placeholder="Или напиши условие задания вручную…"></textarea>
+            <div class="mode-switch">
+              <label><input type="radio" name="homeworkMode" value="explain" checked><span><b>Объяснить и научить</b><small>Подробно по шагам</small></span></label>
+              <label><input type="radio" name="homeworkMode" value="answer"><span><b>Полное решение</b><small>Для быстрой проверки</small></span></label>
+            </div>
+            <button class="primary-button full" id="solveHomeworkButton">✦ Разобрать домашнее задание</button>
+          </div>
+          <div class="result-card glass" id="homeworkResult"><div class="empty-state"><span>📖</span><h3>Здесь появится решение</h3><p>ИИ распознает условие и покажет понятный ход решения.</p></div></div>
+        </div>
+
+        <div class="ai-panel" id="tutorPanel">
+          <div class="workspace-card glass tutor-card">
+            <div class="workspace-head"><div><span>03</span><h2>Спроси репетитора</h2></div><select id="tutorSubject"></select></div>
+            <div class="suggestion-chips">
+              <button>Объясни простыми словами</button><button>Придумай похожую задачу</button><button>Проверь мой ответ</button>
+            </div>
+            <textarea id="tutorQuestion" rows="8" placeholder="Например: почему архимедова сила зависит от объёма погружённой части?"></textarea>
+            <button class="primary-button full" id="askTutorButton">✦ Получить объяснение</button>
+          </div>
+          <div class="result-card glass" id="tutorResult"><div class="empty-state"><span>💬</span><h3>Начни диалог</h3><p>Можно задавать вопросы по любому предмету 7 класса.</p></div></div>
+        </div>
+      </div>
+
+      <section class="wrap history-section">
+        <div class="section-title-row"><div><span class="section-kicker">Личный кабинет</span><h2>Недавние результаты</h2></div><button class="text-button" id="clearHistory">Очистить историю</button></div>
+        <div class="history-grid" id="historyGrid"></div>
+      </section>
+    </section>
+
+    <section class="view" id="plannerView">
+      <div class="page-head wrap">
+        <div><span class="section-kicker">Личный кабинет</span><h1>Мой учебный план</h1><p>Собирай избранные темы, отмечай изученное и планируй повторение.</p></div>
+        <div class="level-badge"><span>Уровень</span><b id="levelNumber">1</b></div>
+      </div>
+      <div class="wrap dashboard-grid">
+        <div class="dashboard-card glass progress-main">
+          <span>Общий прогресс</span><div class="progress-number"><b id="dashboardProgress">0%</b><small id="completedCount">0 из 191 тем</small></div><div class="progress-track big"><i id="dashboardBar"></i></div>
+        </div>
+        <div class="dashboard-card glass"><span>В избранном</span><b class="metric" id="favoriteCount">0</b><small>тем для повторения</small></div>
+        <div class="dashboard-card glass"><span>ИИ-работ</span><b class="metric" id="aiWorkCount">0</b><small>конспектов и решений</small></div>
+      </div>
+      <section class="wrap planner-section">
+        <div class="planner-column glass"><div class="planner-head"><div><span class="section-kicker">Сегодня</span><h2>План на 60 минут</h2></div><button class="icon-button" id="shufflePlan">↻</button></div><div id="dailyPlan"></div></div>
+        <div class="planner-column glass"><div class="planner-head"><div><span class="section-kicker">Повторение</span><h2>Избранные темы</h2></div></div><div id="favoritesList" class="favorites-list"></div></div>
+      </section>
+    </section>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Мобильное меню">
+    <button class="active" data-view-target="home"><span>⌂</span>Главная</button>
+    <button data-view-target="subjects"><span>▦</span>Предметы</button>
+    <button data-view-target="ai"><span>✦</span>ИИ</button>
+    <button data-view-target="planner"><span>◎</span>Кабинет</button>
+  </nav>
+
+  <div class="modal-backdrop" id="topicModal" aria-hidden="true">
+    <article class="topic-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+      <div class="modal-subject" id="modalSubject"></div>
+      <h2 id="modalTitle"></h2>
+      <p class="modal-summary" id="modalSummary"></p>
+      <div class="modal-formula" id="modalFormulaWrap"><small>Формула / правило</small><div id="modalFormula"></div><button id="copyFormula">Копировать</button></div>
+      <div class="modal-section"><h3>Объяснение</h3><p id="modalDetails"></p></div>
+      <div class="modal-columns">
+        <div class="modal-section" id="variablesSection"><h3>Обозначения</h3><ul id="modalVariables"></ul></div>
+        <div class="modal-section" id="whenSection"><h3>Когда применять</h3><p id="modalWhen"></p></div>
+      </div>
+      <div class="example-box" id="exampleBox"><span>Разбор примера</span><p id="modalExample"></p></div>
+      <div class="modal-actions"><button class="secondary-button" id="favoriteTopic">☆ В избранное</button><button class="primary-button" id="completeTopic">✓ Отметить изученной</button></div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/data.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
